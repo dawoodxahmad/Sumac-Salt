@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; }
+  ::selection { background: var(--accent); color: #faf5ec; }
+  @keyframes ss-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes ss-toast { 0% { opacity: 0; transform: translateY(10px); } 12% { opacity: 1; transform: translateY(0); } 88% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(10px); } }
+  input::placeholder { color: #9a8c79; }
+</style>
+</helmet>
+
+<div data-ss-root style="{{ rootStyle }}">
+
+<!-- ============ NAV ============ -->
+<nav data-screen-label="Nav" style="{{ navStyle }}">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 0 40px; height: 72px; display: flex; align-items: center; justify-content: space-between;">
+    <a href="#top" style="{{ logoStyle }}">Sumac <span style="font-style: italic; font-weight: 400;">&amp;</span> Salt</a>
+    <div style="display: flex; align-items: center; gap: 38px;">
+      <a href="#products" style="{{ navLinkStyle }}">Shop</a>
+      <a href="#sourcing" style="{{ navLinkStyle }}">Sourcing</a>
+      <a href="#recipes" style="{{ navLinkStyle }}">Recipes</a>
+      <a href="#story" style="{{ navLinkStyle }}">About</a>
+    </div>
+    <button onClick="{{ openCart }}" style="{{ cartBtnStyle }}">
+      <span>Cart</span>
+      <span style="{{ cartCountStyle }}">{{ cart }}</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header id="top" data-screen-label="Hero" style="{{ heroHeaderStyle }}">
+  <video data-hero-video playsInline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
+    <source src="uploads/Spices_and_salt_on_linen_202606281618.mp4" type="video/mp4">
+  </video>
+  <div style="{{ heroScrim }}"></div>
+  <div style="position: relative; z-index: 2; max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 40px;">
+    <div style="{{ heroInnerStyle }}">
+      <p style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 24px;">Single-origin spice &amp; salt</p>
+      <h1 style="{{ h1Style }}">Spice with a<br>paper trail.</h1>
+      <p style="font-size: 20px; line-height: 1.55; color: #4a3f33; margin: 0 0 36px; max-width: 480px;">Single-origin blends and finishing salts, sourced from farms we can name and trips we&rsquo;ve taken. No mystery jars. Just the good stuff, traced back to the soil.</p>
+      <div style="{{ ctaRowStyle }}">
+        <a href="#products" style="display: inline-flex; align-items: center; padding: 16px 30px; background: var(--accent); color: #faf5ec; font-weight: 600; font-size: 15px; border-radius: var(--btn-radius); text-decoration: none; letter-spacing: 0.01em;" style-hover="background: var(--accent-dark);">Shop the collection</a>
+        <a href="#sourcing" style="display: inline-flex; align-items: center; padding: 16px 30px; background: transparent; color: #2a211a; font-weight: 600; font-size: 15px; border: 1px solid #c4b8a3; border-radius: var(--btn-radius); text-decoration: none;" style-hover="border-color: #2a211a;">Read our sourcing story</a>
+      </div>
+      <sc-if value="{{ showTrust }}" hint-placeholder-val="{{ true }}">
+      <p style="font-size: 14px; color: #6b5f50; margin: 0; letter-spacing: 0.01em;">Free shipping over $45 &nbsp;·&nbsp; Resealable tins &nbsp;·&nbsp; 30-day taste guarantee</p>
+      </sc-if>
+    </div>
+  </div>
+</header>
+
+<!-- ============ VALUE STRIP ============ -->
+<sc-if value="{{ showValueStrip }}" hint-placeholder-val="{{ true }}">
+<section style="border-bottom: 1px solid #e7dcc8;">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(3, 1fr);">
+    <div style="padding: 46px 40px 46px 0; border-right: 1px solid #e7dcc8;">
+      <p style="font-family: var(--display-font); font-style: italic; font-size: 22px; color: var(--accent); margin: 0 0 8px;">01</p>
+      <h3 style="font-size: 18px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em;">Single-origin</h3>
+      <p style="font-size: 15px; line-height: 1.5; color: #6b5f50; margin: 0;">Every blend names the farm or co-op it came from.</p>
+    </div>
+    <div style="padding: 46px 40px; border-right: 1px solid #e7dcc8;">
+      <p style="font-family: var(--display-font); font-style: italic; font-size: 22px; color: var(--accent); margin: 0 0 8px;">02</p>
+      <h3 style="font-size: 18px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em;">Ground to order</h3>
+      <p style="font-size: 15px; line-height: 1.5; color: #6b5f50; margin: 0;">Whole spices, milled the week they ship. Loud aromatics, not dust.</p>
+    </div>
+    <div style="padding: 46px 0 46px 40px;">
+      <p style="font-family: var(--display-font); font-style: italic; font-size: 22px; color: var(--accent); margin: 0 0 8px;">03</p>
+      <h3 style="font-size: 18px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em;">Plastic-free</h3>
+      <p style="font-size: 15px; line-height: 1.5; color: #6b5f50; margin: 0;">Resealable steel tins and compostable refills. Nothing throwaway.</p>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<!-- ============ FEATURED PRODUCTS ============ -->
+<section id="products" data-screen-label="Products" style="max-width: 1280px; margin: 0 auto; padding: 100px 40px;">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; gap: 24px; flex-wrap: wrap;">
+    <div>
+      <p style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 14px;">The collection</p>
+      <h2 style="font-family: var(--display-font); font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.02; letter-spacing: -0.02em; margin: 0;">Four jars worth<br>keeping on the counter.</h2>
+    </div>
+    <a href="#" style="font-size: 15px; font-weight: 600; color: #2a211a; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px;">View all 18 blends &rarr;</a>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;">
+
+    <!-- card 1 -->
+    <article style="display: flex; flex-direction: column;">
+      <div style="position: relative; aspect-ratio: 4/5; border-radius: var(--card-radius); overflow: hidden; background: repeating-linear-gradient(45deg, #e9dfca 0 11px, #f0e8d8 11px 22px); display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: monospace; font-size: 11px; color: #a8997f; letter-spacing: 0.04em;">product shot</span>
+        <span style="position: absolute; top: 12px; left: 12px; background: #221a13; color: #faf5ec; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px; border-radius: 2px;">Urfa, Şanlıurfa</span>
+      </div>
+      <div style="padding-top: 18px; display: flex; flex-direction: column; flex: 1;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px;">
+          <h3 style="font-family: var(--display-font); font-weight: 600; font-size: 21px; margin: 0; letter-spacing: -0.01em;">Urfa Chili Flakes</h3>
+          <span style="font-size: 16px; font-weight: 600; white-space: nowrap;">$14</span>
+        </div>
+        <p style="font-size: 14px; line-height: 1.5; color: #6b5f50; margin: 8px 0 16px; flex: 1;">Smoky, raisin-dark, slow to burn. The chili you reach for when cayenne feels loud.</p>
+        <button onClick="{{ addUrfa }}" style="width: 100%; padding: 13px; background: transparent; border: 1px solid #cbbfa8; color: #2a211a; font-weight: 600; font-size: 14px; border-radius: var(--btn-radius); cursor: pointer; transition: all .15s;" style-hover="background: #221a13; border-color: #221a13; color: #faf5ec;">Quick add</button>
+      </div>
+    </article>
+
+    <!-- card 2 -->
+    <article style="display: flex; flex-direction: column;">
+      <div style="position: relative; aspect-ratio: 4/5; border-radius: var(--card-radius); overflow: hidden; background: repeating-linear-gradient(45deg, #e9dfca 0 11px, #f0e8d8 11px 22px); display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: monospace; font-size: 11px; color: #a8997f; letter-spacing: 0.04em;">product shot</span>
+        <span style="position: absolute; top: 12px; left: 12px; background: #221a13; color: #faf5ec; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px; border-radius: 2px;">Aleppo, Gaziantep</span>
+      </div>
+      <div style="padding-top: 18px; display: flex; flex-direction: column; flex: 1;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px;">
+          <h3 style="font-family: var(--display-font); font-weight: 600; font-size: 21px; margin: 0; letter-spacing: -0.01em;">Wild Mountain Sumac</h3>
+          <span style="font-size: 16px; font-weight: 600; white-space: nowrap;">$12</span>
+        </div>
+        <p style="font-size: 14px; line-height: 1.5; color: #6b5f50; margin: 8px 0 16px; flex: 1;">Tart as a squeeze of lemon, minus the wet. Rust-red, hand-rubbed, foraged off the hillside.</p>
+        <button onClick="{{ addSumac }}" style="width: 100%; padding: 13px; background: transparent; border: 1px solid #cbbfa8; color: #2a211a; font-weight: 600; font-size: 14px; border-radius: var(--btn-radius); cursor: pointer; transition: all .15s;" style-hover="background: #221a13; border-color: #221a13; color: #faf5ec;">Quick add</button>
+      </div>
+    </article>
+
+    <!-- card 3 -->
+    <article style="display: flex; flex-direction: column;">
+      <div style="position: relative; aspect-ratio: 4/5; border-radius: var(--card-radius); overflow: hidden; background: repeating-linear-gradient(45deg, #e9dfca 0 11px, #f0e8d8 11px 22px); display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: monospace; font-size: 11px; color: #a8997f; letter-spacing: 0.04em;">product shot</span>
+        <span style="position: absolute; top: 12px; left: 12px; background: #221a13; color: #faf5ec; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px; border-radius: 2px;">Anglesey, Wales</span>
+      </div>
+      <div style="padding-top: 18px; display: flex; flex-direction: column; flex: 1;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px;">
+          <h3 style="font-family: var(--display-font); font-weight: 600; font-size: 21px; margin: 0; letter-spacing: -0.01em;">Smoked Flake Salt</h3>
+          <span style="font-size: 16px; font-weight: 600; white-space: nowrap;">$16</span>
+        </div>
+        <p style="font-size: 14px; line-height: 1.5; color: #6b5f50; margin: 8px 0 16px; flex: 1;">Crunchy pyramids kissed with oak smoke. Finishes everything from eggs to caramel.</p>
+        <button onClick="{{ addFlake }}" style="width: 100%; padding: 13px; background: transparent; border: 1px solid #cbbfa8; color: #2a211a; font-weight: 600; font-size: 14px; border-radius: var(--btn-radius); cursor: pointer; transition: all .15s;" style-hover="background: #221a13; border-color: #221a13; color: #faf5ec;">Quick add</button>
+      </div>
+    </article>
+
+    <!-- card 4 -->
+    <article style="display: flex; flex-direction: column;">
+      <div style="position: relative; aspect-ratio: 4/5; border-radius: var(--card-radius); overflow: hidden; background: repeating-linear-gradient(45deg, #e9dfca 0 11px, #f0e8d8 11px 22px); display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: monospace; font-size: 11px; color: #a8997f; letter-spacing: 0.04em;">product shot</span>
+        <span style="position: absolute; top: 12px; left: 12px; background: #221a13; color: #faf5ec; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px; border-radius: 2px;">Taliouine, Atlas</span>
+      </div>
+      <div style="padding-top: 18px; display: flex; flex-direction: column; flex: 1;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px;">
+          <h3 style="font-family: var(--display-font); font-weight: 600; font-size: 21px; margin: 0; letter-spacing: -0.01em;">Ras el Hanout No. 7</h3>
+          <span style="font-size: 16px; font-weight: 600; white-space: nowrap;">$18</span>
+        </div>
+        <p style="font-size: 14px; line-height: 1.5; color: #6b5f50; margin: 8px 0 16px; flex: 1;">Seven trips, twenty-three spices, one blend. Warm, floral, a little mysterious &mdash; on purpose.</p>
+        <button onClick="{{ addRas }}" style="width: 100%; padding: 13px; background: transparent; border: 1px solid #cbbfa8; color: #2a211a; font-weight: 600; font-size: 14px; border-radius: var(--btn-radius); cursor: pointer; transition: all .15s;" style-hover="background: #221a13; border-color: #221a13; color: #faf5ec;">Quick add</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ SOURCING BAND ============ -->
+<section id="sourcing" data-screen-label="Sourcing" style="position: relative; min-height: 560px; display: flex; align-items: center; background: repeating-linear-gradient(45deg, #d8ccb2 0 16px, #ddd2ba 16px 32px);">
+  <span style="position: absolute; bottom: 16px; right: 18px; font-family: monospace; font-size: 11px; color: #8c7d63;">full-width farm photo</span>
+  <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,14,8,0.78) 0%, rgba(20,14,8,0.5) 45%, rgba(20,14,8,0.15) 100%);"></div>
+  <div style="position: relative; z-index: 2; max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 40px;">
+    <div style="max-width: 560px;">
+      <p style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #e8a986; font-weight: 600; margin: 0 0 18px;">Sourcing</p>
+      <h2 style="font-family: var(--display-font); font-weight: 500; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -0.02em; color: #faf5ec; margin: 0 0 22px;">We fly out, we taste,<br>we shake hands.</h2>
+      <p style="font-size: 18px; line-height: 1.6; color: #ede3d4; margin: 0 0 32px;">No brokers, no anonymous warehouses. Every spice on this site traces back to a grower we&rsquo;ve sat down with &mdash; usually over a meal made with their harvest.</p>
+      <a href="#" style="display: inline-flex; align-items: center; padding: 15px 28px; background: #faf5ec; color: #221a13; font-weight: 600; font-size: 15px; border-radius: var(--btn-radius); text-decoration: none;" style-hover="background: #fff;">See the sourcing map &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECIPES ============ -->
+<section id="recipes" data-screen-label="Recipes" style="max-width: 1280px; margin: 0 auto; padding: 100px 40px;">
+  <div style="margin-bottom: 48px;">
+    <p style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 14px;">What do I do with this?</p>
+    <h2 style="font-family: var(--display-font); font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.02; letter-spacing: -0.02em; margin: 0;">Three dinners, fifteen minutes each.</h2>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
+
+    <article style="cursor: pointer;">
+      <div style="position: relative; aspect-ratio: 3/2; border-radius: var(--card-radius); overflow: hidden; background: repeating-linear-gradient(45deg, #e9dfca 0 11px, #f0e8d8 11px 22px); display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: monospace; font-size: 11px; color: #a8997f;">recipe photo</span>
+      </div>
+      <p style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 18px 0 8px;">Uses Wild Mountain Sumac</p>
+      <h3 style="font-family: var(--display-font); font-weight: 600; font-size: 23px; margin: 0 0 8px; letter-spacing: -0.01em;">Charred Tomato Toast</h3>
+      <p style="font-size: 15px; line-height: 1.5; color: #6b5f50; margin: 0;">Blistered tomatoes, cold butter, and a heavy hand of sumac on good bread.</p>
+    </article>
+
+    <article style="cursor: pointer;">
+      <div style="position: relative; aspect-ratio: 3/2; border-radius: var(--card-radius); overflow: hidden; background: repeating-linear-gradient(45deg, #e9dfca 0 11px, #f0e8d8 11px 22px); display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: monospace; font-size: 11px; color: #a8997f;">recipe photo</span>
+      </div>
+      <p style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 18px 0 8px;">Uses Urfa Chili Flakes</p>
+      <h3 style="font-family: var(--display-font); font-weight: 600; font-size: 23px; margin: 0 0 8px; letter-spacing: -0.01em;">Whipped Feta &amp; Urfa Oil</h3>
+      <p style="font-size: 15px; line-height: 1.5; color: #6b5f50; margin: 0;">Cloud of feta under a slick of warm chili oil. Five minutes, looks like an hour.</p>
+    </article>
+
+    <article style="cursor: pointer;">
+      <div style="position: relative; aspect-ratio: 3/2; border-radius: var(--card-radius); overflow: hidden; background: repeating-linear-gradient(45deg, #e9dfca 0 11px, #f0e8d8 11px 22px); display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: monospace; font-size: 11px; color: #a8997f;">recipe photo</span>
+      </div>
+      <p style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 18px 0 8px;">Uses Ras el Hanout No. 7</p>
+      <h3 style="font-family: var(--display-font); font-weight: 600; font-size: 23px; margin: 0 0 8px; letter-spacing: -0.01em;">Slow Lamb, Ras el Hanout</h3>
+      <p style="font-size: 15px; line-height: 1.5; color: #6b5f50; margin: 0;">Shoulder rubbed the night before, then left alone in a low oven until it gives up.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL ============ -->
+<section id="story" data-screen-label="Testimonial" style="background: #221a13; color: #faf5ec;">
+  <div style="max-width: 900px; margin: 0 auto; padding: 110px 40px; text-align: center;">
+    <p style="font-family: var(--display-font); font-weight: 300; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.28; letter-spacing: -0.01em; margin: 0 0 36px;">&ldquo;Most spice tins are a shrug. These tell you where they&rsquo;ve been and taste like they meant it. The sumac alone reorganised my pantry.&rdquo;</p>
+    <p style="font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #d9a583; font-weight: 600; margin: 0;">Mara Whitfield &nbsp;·&nbsp; Food writer, The Saturday Table</p>
+  </div>
+</section>
+
+<!-- ============ EMAIL CAPTURE ============ -->
+<section style="background: #f0e7d6;">
+  <div style="max-width: 760px; margin: 0 auto; padding: 96px 40px; text-align: center;">
+    <h2 style="font-family: var(--display-font); font-weight: 500; font-size: clamp(32px, 4vw, 50px); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 16px;">Get a pinch of inspiration.</h2>
+    <p style="font-size: 18px; line-height: 1.55; color: #6b5f50; margin: 0 0 32px;">One email, every other week. Sign up and we&rsquo;ll send our free spice-pairing guide &mdash; a PDF worth keeping on the fridge.</p>
+    <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+      <p style="font-size: 18px; font-weight: 600; color: var(--accent); margin: 0; animation: ss-rise .5s ease both;">Done &mdash; check your inbox for the guide. Welcome aboard.</p>
+    </sc-if>
+    <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ submitEmail }}" style="display: flex; gap: 10px; max-width: 480px; margin: 0 auto; flex-wrap: wrap;">
+        <input type="email" required placeholder="you@kitchen.com" value="{{ email }}" onChange="{{ onEmail }}" style="flex: 1; min-width: 220px; padding: 16px 18px; font-size: 15px; font-family: inherit; border: 1px solid #cbbfa8; border-radius: 2px; background: #faf5ec; color: #2a211a; outline: none;">
+        <button type="submit" style="padding: 16px 30px; background: var(--accent); color: #faf5ec; font-weight: 600; font-size: 15px; border: none; border-radius: var(--btn-radius); cursor: pointer;" style-hover="background: var(--accent-dark);">Send the guide</button>
+      </form>
+    </sc-if>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer style="background: #faf5ec; border-top: 1px solid #e7dcc8;">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 64px 40px 40px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;">
+    <div>
+      <p style="font-family: var(--display-font); font-size: 26px; font-weight: 600; margin: 0 0 12px;">Sumac <span style="font-style: italic; font-weight: 400;">&amp;</span> Salt</p>
+      <p style="font-size: 15px; line-height: 1.55; color: #6b5f50; margin: 0; max-width: 280px;">Made in small batches, traced to the soil. Shipped from Brooklyn, NY.</p>
+    </div>
+    <div>
+      <p style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #a8997f; font-weight: 600; margin: 0 0 16px;">Shop</p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <a href="#products" style="font-size: 15px; color: #2a211a; text-decoration: none;">All blends</a>
+        <a href="#products" style="font-size: 15px; color: #2a211a; text-decoration: none;">Finishing salts</a>
+        <a href="#products" style="font-size: 15px; color: #2a211a; text-decoration: none;">Gift sets</a>
+        <a href="#products" style="font-size: 15px; color: #2a211a; text-decoration: none;">Subscriptions</a>
+      </div>
+    </div>
+    <div>
+      <p style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #a8997f; font-weight: 600; margin: 0 0 16px;">Company</p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <a href="#sourcing" style="font-size: 15px; color: #2a211a; text-decoration: none;">Sourcing</a>
+        <a href="#recipes" style="font-size: 15px; color: #2a211a; text-decoration: none;">Recipes</a>
+        <a href="#story" style="font-size: 15px; color: #2a211a; text-decoration: none;">About</a>
+        <a href="#" style="font-size: 15px; color: #2a211a; text-decoration: none;">Contact</a>
+      </div>
+    </div>
+    <div>
+      <p style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #a8997f; font-weight: 600; margin: 0 0 16px;">Follow</p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <a href="#" style="font-size: 15px; color: #2a211a; text-decoration: none;">Instagram</a>
+        <a href="#" style="font-size: 15px; color: #2a211a; text-decoration: none;">Newsletter</a>
+        <a href="#" style="font-size: 15px; color: #2a211a; text-decoration: none;">Journal</a>
+      </div>
+    </div>
+  </div>
+  <div style="max-width: 1280px; margin: 0 auto; padding: 24px 40px 48px; border-top: 1px solid #e7dcc8; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;">
+    <p style="font-size: 13px; color: #a8997f; margin: 0;">&copy; 2026 Sumac &amp; Salt. All rights reserved.</p>
+    <div style="display: flex; gap: 8px;">
+      <span style="font-size: 11px; font-weight: 600; color: #8c7d63; border: 1px solid #d8ccb2; border-radius: 3px; padding: 5px 9px;">VISA</span>
+      <span style="font-size: 11px; font-weight: 600; color: #8c7d63; border: 1px solid #d8ccb2; border-radius: 3px; padding: 5px 9px;">MC</span>
+      <span style="font-size: 11px; font-weight: 600; color: #8c7d63; border: 1px solid #d8ccb2; border-radius: 3px; padding: 5px 9px;">AMEX</span>
+      <span style="font-size: 11px; font-weight: 600; color: #8c7d63; border: 1px solid #d8ccb2; border-radius: 3px; padding: 5px 9px;">PAYPAL</span>
+    </div>
+  </div>
+</footer>
+
+<!-- toast -->
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+  <div style="position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 100; background: #221a13; color: #faf5ec; padding: 14px 24px; border-radius: 3px; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.25); animation: ss-toast 2.2s ease both;">{{ toast }}</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#8a3b2e&quot;,&quot;options&quot;:[&quot;#c1502b&quot;,&quot;#7c7a3e&quot;,&quot;#9c6b34&quot;,&quot;#8a3b2e&quot;,&quot;#3f5d4f&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Color&quot;},&quot;pageTone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Cream&quot;,&quot;options&quot;:[&quot;Cream&quot;,&quot;Bone&quot;,&quot;Warm Sand&quot;,&quot;Cool Linen&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Color&quot;},&quot;fontPairing&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Classic&quot;,&quot;options&quot;:[&quot;Editorial&quot;,&quot;Classic&quot;,&quot;Romantic&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Type&quot;},&quot;headlineSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:92,&quot;min&quot;:56,&quot;max&quot;:120,&quot;step&quot;:2,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Type&quot;},&quot;heroScrim&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:70,&quot;min&quot;:0,&quot;max&quot;:100,&quot;step&quot;:5,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;heroHeight&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:100,&quot;min&quot;:70,&quot;max&quot;:100,&quot;step&quot;:5,&quot;unit&quot;:&quot;vh&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;heroAlign&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Left&quot;,&quot;options&quot;:[&quot;Left&quot;,&quot;Center&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;showTrustLine&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sections&quot;},&quot;showValueStrip&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sections&quot;},&quot;roundedUI&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Style&quot;}}">
+class Component extends DCLogic {
+  state = { scrolled: false, cart: 0, email: '', subscribed: false, toast: '' };
+
+  componentDidMount() {
+    const v = document.querySelector('[data-hero-video]');
+    if (v) { v.muted = true; v.loop = true; v.autoplay = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    this._onScroll = () => {
+      const s = window.scrollY > 40;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+    this.applyTheme();
+  }
+  componentDidUpdate() { this.applyTheme(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); }
+
+  applyTheme() {
+    const el = document.querySelector('[data-ss-root]');
+    if (!el) return;
+    const p = this.props || {};
+    const accent = p.accentColor || '#c1502b';
+    const fonts = { 'Editorial': "'Spectral', serif", 'Classic': "'Playfair Display', serif", 'Romantic': "'Cormorant Garamond', serif" };
+    const rounded = p.roundedUI ?? false;
+    el.style.setProperty('--accent', accent);
+    el.style.setProperty('--accent-dark', this.shade(accent, 0.82));
+    el.style.setProperty('--display-font', fonts[p.fontPairing] || "'Spectral', serif");
+    el.style.setProperty('--btn-radius', rounded ? '999px' : '2px');
+    el.style.setProperty('--card-radius', rounded ? '16px' : '3px');
+  }
+
+  add(name) {
+    if (this._t) clearTimeout(this._t);
+    this.setState(s => ({ cart: s.cart + 1, toast: name + ' added to cart' }));
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2100);
+  }
+
+  hexToRgb(h) { h = (h || '').replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  shade(h, f) { const a = this.hexToRgb(h); const m = v => Math.max(0, Math.min(255, Math.round(v * f))); return `rgb(${m(a[0])},${m(a[1])},${m(a[2])})`; }
+
+  renderVals() {
+    const scrolled = this.state.scrolled;
+    const p = this.props || {};
+    const accent = p.accentColor || '#c1502b';
+    const accentDark = this.shade(accent, 0.82);
+    const tones = { 'Cream': '#faf5ec', 'Bone': '#f4eee3', 'Warm Sand': '#f3e9d6', 'Cool Linen': '#edf0ea' };
+    const bg = tones[p.pageTone] || '#faf5ec';
+    const bgC = this.hexToRgb(bg).join(',');
+    const fonts = { 'Editorial': "'Spectral', serif", 'Classic': "'Playfair Display', serif", 'Romantic': "'Cormorant Garamond', serif" };
+    const displayFont = fonts[p.fontPairing] || "'Spectral', serif";
+    const rounded = p.roundedUI ?? false;
+    const btnRadius = rounded ? '999px' : '2px';
+    const cardRadius = rounded ? '16px' : '3px';
+    const k = (p.heroScrim ?? 70) / 100;
+    const heroH = p.heroHeight ?? 100;
+    const headlineMax = p.headlineSize ?? 92;
+    const center = (p.heroAlign || 'Left') === 'Center';
+
+    const rootStyle = `background: ${bg}; color: #2a211a; font-family: 'Hanken Grotesk', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; position: relative;`;
+    const heroHeaderStyle = `position: relative; min-height: ${heroH}vh; display: flex; align-items: center; overflow: hidden;`;
+    const heroScrim = center
+      ? `position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(${bgC},${0.55 * k}) 0%, rgba(${bgC},${0.55 * k}) 100%);`
+      : `position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(${bgC},${Math.min(1, 1.3 * k)}) 0%, rgba(${bgC},${Math.min(1, 1.03 * k)}) 28%, rgba(${bgC},${0.4 * k}) 52%, rgba(${bgC},0) 78%);`;
+    const heroInnerStyle = center
+      ? 'max-width: 760px; margin: 0 auto; text-align: center; animation: ss-rise 0.9s cubic-bezier(.2,.7,.2,1) both;'
+      : 'max-width: 600px; animation: ss-rise 0.9s cubic-bezier(.2,.7,.2,1) both;';
+    const h1Style = `font-family: var(--display-font); font-weight: 500; font-size: clamp(48px, 6.4vw, ${headlineMax}px); line-height: 0.98; letter-spacing: -0.02em; margin: 0 0 26px; color: #221a13;`;
+    const ctaRowStyle = `display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px;${center ? ' justify-content: center;' : ''}`;
+
+    const navStyle = `position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .35s ease, box-shadow .35s ease, border-color .35s ease; background: ${scrolled ? `rgba(${bgC},0.92)` : 'transparent'}; backdrop-filter: ${scrolled ? 'saturate(140%) blur(10px)' : 'none'}; border-bottom: 1px solid ${scrolled ? '#e7dcc8' : 'transparent'};`;
+    const logoStyle = "font-family: var(--display-font); font-size: 23px; font-weight: 600; letter-spacing: -0.01em; color: #221a13; text-decoration: none;";
+    const navLinkStyle = 'font-size: 15px; font-weight: 500; color: #2a211a; text-decoration: none; letter-spacing: 0.01em;';
+    const cartBtnStyle = 'display: inline-flex; align-items: center; gap: 8px; background: transparent; border: none; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; color: #2a211a;';
+    const cartCountStyle = 'display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; background: var(--accent); color: #faf5ec; border-radius: 11px; font-size: 12px; font-weight: 700;';
+
+    return {
+      cart: this.state.cart,
+      email: this.state.email,
+      subscribed: this.state.subscribed,
+      notSubscribed: !this.state.subscribed,
+      toast: this.state.toast,
+      navStyle, logoStyle, navLinkStyle, cartBtnStyle, cartCountStyle, heroScrim,
+      rootStyle, heroHeaderStyle, heroInnerStyle, h1Style, ctaRowStyle,
+      showTrust: p.showTrustLine ?? true,
+      showValueStrip: p.showValueStrip ?? true,
+      rootRef: (el) => { this._root = el; if (el) this.applyTheme(); },
+      openCart: () => this.setState(s => ({ toast: s.cart ? `${s.cart} item${s.cart > 1 ? 's' : ''} in your cart` : 'Your cart is empty', }), () => { if (this._t) clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2100); }),
+      addUrfa: () => this.add('Urfa Chili Flakes'),
+      addSumac: () => this.add('Wild Mountain Sumac'),
+      addFlake: () => this.add('Smoked Flake Salt'),
+      addRas: () => this.add('Ras el Hanout No. 7'),
+      onEmail: (e) => this.setState({ email: e.target.value }),
+      submitEmail: (e) => { e.preventDefault(); this.setState({ subscribed: true }); },
+    };
+  }
+}
+</script>
+</body>
+</html>
